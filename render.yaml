@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: campuscart
+    runtime: python
+    plan: free
+    # The build never touches data. Seeding is a manual, local step.
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: COOKIE_SECURE
+        value: "1"
